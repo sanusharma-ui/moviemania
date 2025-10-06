@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMania | Your Ultimate Entertainment Destination</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        @property --rotation-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.conic-spinner {
+  --rotation-angle: 0deg;
+  background: conic-gradient(from var(--rotation-angle), red, orange 50%, yellow 85%, green);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  animation: spinConic 3s linear infinite;
+}
+
+@keyframes spinConic {
+  to { --rotation-angle: 360deg; }
+}
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Gradient Animation for Header */
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .header-gradient {
+            background: linear-gradient(-45deg, #7c3aed, #db2777, #3b82f6, #22c55e);
+            background-size: 600% 600%;
+            animation: gradient-animation 10s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Parallax Effect for Header */
+        .header-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80') center/cover;
+            opacity: 0.3;
+            z-index: 0;
+            transform: scale(1.1);
+            transition: transform 0.5s ease;
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        /* Nav Link Hover Effect with Glow */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        .nav-link:hover {
+            transform: translateY(-3px);
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, #db2777, #3b82f6);
+            transition: width 0.4s ease;
+        }
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* Card Styling with 3D Hover Effect */
+        .category-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            transition: all 0.4s ease-in-out;
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+        }
+        .category-card:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateY(-10px);
+            border-color: #db2777;
+            box-shadow: 0 15px 30px -5px rgba(219, 39, 119, 0.4);
+        }
+
+        /* Logo Animation */
+        .logo {
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: rotate(360deg);
+        }
+
+        /* Particle Background for Header */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Custom Scroll Animation for Cards */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-gradient h-[70vh] flex items-center justify-center text-center p-6 relative">
+        <div id="particles-js"></div>
+        <div class="relative z-10" data-aos="zoom-in" data-aos-duration="1000">
+            <img src="https://via.placeholder.com/100?text=MM" alt="MovieMania Logo" class="logo w-20 h-20 mx-auto mb-4 rounded-full shadow-lg">
+            <h1 class="text-5xl sm:text-6xl lg:text-8xl font-extrabold tracking-tight text-white drop-shadow-2xl" style="font-family: 'Montserrat', sans-serif;">
+                MovieMania
+            </h1>
+            <p class="mt-6 text-xl sm:text-2xl text-slate-100 drop-shadow-lg max-w-3xl mx-auto">
+                Unleash Your Entertainment Passion with Movies, Anime, and APKs in One Place.
+            </p>
+            <a href="#explore" class="mt-8 inline-block bg-gradient-to-r from-pink-600 to-blue-600 text-white py-3 px-8 rounded-full font-semibold hover:from-pink-700 hover:to-blue-700 transition-all duration-300 shadow-lg">
+                Discover Now
+            </a>
+        </div>
+    </header>
+    
+    <nav class="glass-nav p-5 shadow-xl sticky top-0 z-50">
+        <div class="flex justify-center items-center space-x-10 md:space-x-20">
+            <a href="movies.html" class="text-lg nav-link">Movies</a>
+            <a href="anime.html" class="text-lg nav-link">Anime</a>
+            <a href="apks.html" class="text-lg nav-link">APKs</a>
+        </div>
+    </nav>
+    
+    <main id="explore" class="py-20 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-center text-4xl md:text-5xl font-bold mb-12 text-white" data-aos="fade-down" data-aos-duration="800">
+                Discover Your Favorites
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+                <a href="movies.html" class="block rounded-2xl overflow-hidden animate-slide-in" data-aos="fade-right" data-aos-delay="100">
+                    <div class="category-card p-10 text-center h-full">
+                        <div class="text-pink-500 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.55a2 2 0 01.45 2.42l-2.5 5A2 2 0 0115.5 19H6.88a2 2 0 01-1.98-2.28L6 11.5V5a2 2 0 012-2h4a2 2 0 012 2v5z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-3 text-white">Movies</h3>
+                        <p class="text-slate-300 text-base">Explore a vast collection of movies across all genres – from blockbusters to indie gems.</p>
+                    </div>
+                </a>
+
+                <a href="anime.html" class="block rounded-2xl overflow-hidden animate-slide-in" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-card p-10 text-center h-full">
+                        <div class="text-blue-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21v-1a6 6 0 00-5.176-5.97M15 21H9" />
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-3 text-white">Anime</h3>
+                        <p class="text-slate-300 text-base">Immerse yourself in captivating anime series and movies, from classics to new releases.</p>
+                    </div>
+                </a>
+
+                <a href="apks.html" class="block rounded-2xl overflow-hidden animate-slide-in" data-aos="fade-left" data-aos-delay="300">
+                    <div class="category-card p-10 text-center h-full">
+                        <div class="text-green-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-3 text-white">APKs</h3>
+                        <p class="text-slate-300 text-base">Download the latest apps and games for Android, curated for safety and performance.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-gray-900/70 text-slate-300 text-center p-8 w-full mt-12">
+        <p class="text-lg">&copy; 2025 MovieMania. All rights reserved.</p>
+        <div class="mt-4 flex justify-center space-x-6">
+            <a href="#" class="text-slate-400 hover:text-white transition-colors"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg></a>
+            <a href="#" class="text-slate-400 hover:text-white transition-colors"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.91 8-4.94 8-9.95z"/></svg></a>
+            <a href="#" class="text-slate-400 hover:text-white transition-colors"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM9.5 17.5v-11l7 5.5-7 5.5z"/></svg></a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <script>
+        // AOS Initialization
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+        });
+
+        // Particles.js Initialization
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffffff' },
+                shape: { type: 'circle', stroke: { width: 0, color: '#000000' } },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.4, width: 1 },
+                move: { enable: true, speed: 2, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' }, resize: true },
+                modes: { repulse: { distance: 100, duration: 0.4 }, push: { particles_nb: 4 } }
+            },
+            retina_detect: true
+        });
+
+        // Smooth Scroll for Discover Now Button
+        document.querySelector('a[href="#explore"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('#explore').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

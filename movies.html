@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies - MovieMania</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        @property --rotation-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.conic-spinner {
+  --rotation-angle: 0deg;
+  background: conic-gradient(from var(--rotation-angle), red, orange 50%, yellow 85%, green);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  animation: spinConic 3s linear infinite;
+}
+
+@keyframes spinConic {
+  to { --rotation-angle: 360deg; }
+}
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .header-gradient {
+            background: linear-gradient(-45deg, #7c3aed, #db2777, #3b82f6, #22c55e);
+            background-size: 600% 600%;
+            animation: gradient-animation 10s ease infinite;
+            position: relative;
+            overflow: hidden;
+            height: 60vh;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80') center/cover;
+            opacity: 0.3;
+            z-index: 0;
+            transform: scale(1.1);
+            transition: transform 0.5s ease;
+        }
+
+        .glass-nav {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        .nav-link:hover {
+            transform: translateY(-3px);
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, #db2777, #3b82f6);
+            transition: width 0.4s ease;
+        }
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            transition: all 0.4s ease-in-out;
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+        }
+        .card:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateY(-10px);
+            border-color: #db2777;
+            box-shadow: 0 15px 30px -5px rgba(219, 39, 119, 0.4);
+        }
+
+        .watch-btn {
+            background: linear-gradient(to right, #db2777, #3b82f6);
+            transition: all 0.3s ease;
+        }
+        .watch-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(219, 39, 119, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <header class="header-gradient flex items-center justify-center text-center p-6 relative">
+        <div class="relative z-10" data-aos="zoom-in" data-aos-duration="1000">
+            <img src="https://via.placeholder.com/100?text=MM" alt="MovieMania Logo" class="logo w-20 h-20 mx-auto mb-4 rounded-full shadow-lg transition-transform duration-300 hover:rotate-360">
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-2xl" style="font-family: 'Montserrat', sans-serif;">
+                Movies
+            </h1>
+            <p class="mt-6 text-xl sm:text-2xl text-slate-100 drop-shadow-lg max-w-3xl mx-auto">
+                Discover Blockbuster Hits and Hidden Gems in Stunning Quality!
+            </p>
+        </div>
+    </header>
+    
+    <nav class="glass-nav p-5 shadow-xl sticky top-0 z-50">
+        <div class="flex justify-center items-center space-x-10 md:space-x-20">
+            <a href="index.html" class="text-lg nav-link">Home</a>
+            <a href="anime.html" class="text-lg nav-link">Anime</a>
+            <a href="apks.html" class="text-lg nav-link">APKs</a>
+        </div>
+    </nav>
+    
+    <section class="p-12 mx-auto max-w-7xl" data-aos="fade-up" data-aos-duration="1500">
+        <h2 class="text-center text-4xl md:text-5xl font-bold mb-12 text-white" style="font-family: 'Montserrat', sans-serif;">
+            Movies Collection
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-8">
+            <div class="card p-6 rounded-2xl">
+                <img src="https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_FMjpg_UX1000_.jpg" alt="Inception" class="w-full h-72 object-cover rounded-xl">
+                <a href="https://www.netflix.com/in/title/70131314" class="watch-btn block mt-4 text-white font-bold py-2 px-4 rounded-lg text-center">Watch Inception</a>
+            </div>
+            <div class="card p-6 rounded-2xl">
+                <img src="https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_FMjpg_UX1000_.jpg" alt="Dark Knight" class="w-full h-72 object-cover rounded-xl">
+                <a href="https://www.amazon.com/Dark-Knight-Christian-Bale/dp/B001I189MQ" class="watch-btn block mt-4 text-white font-bold py-2 px-4 rounded-lg text-center">Watch Dark Knight</a>
+            </div>
+            <div class="card p-6 rounded-2xl">
+                <img src="https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Interstellar" class="w-full h-72 object-cover rounded-xl">
+                <a href="https://www.netflix.com/in/title/70305903" class="watch-btn block mt-4 text-white font-bold py-2 px-4 rounded-lg text-center">Watch Interstellar</a>
+            </div>
+            <div class="card p-6 rounded-2xl">
+                <img src="https://m.media-amazon.com/images/M/MV5BYjk1Y2U4MjQtY2ZiNS00OWQyLWI3MmYtZWUwNmRjYWRiNWNhXkEyXkFqcGc@._V1_.jpg" alt="Parasite" class="w-full h-72 object-cover rounded-xl">
+                <a href="https://www.imdb.com/title/tt6751668/" class="watch-btn block mt-4 text-white font-bold py-2 px-4 rounded-lg text-center">Watch Parasite</a>
+            </div>
+            <div class="card p-6 rounded-2xl">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/db/The_Matrix.png/250px-The_Matrix.png" alt="The Matrix" class="w-full h-72 object-cover rounded-xl">
+                <a href="https://www.imdb.com/title/tt0133093/" class="watch-btn block mt-4 text-white font-bold py-2 px-4 rounded-lg text-center">Watch The Matrix</a>
+            </div>
+            <div class="card p-6 rounded-2xl">
+                <img src="https://m.media-amazon.com/images/M/MV5BNzY3OWQ5NDktNWQ2OC00ZjdlLThkMmItMDhhNDk3NTFiZGU4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Joker" class="w-full h-72 object-cover rounded-xl">
+                <a href="https://www.imdb.com/title/tt11315808/" class="watch-btn block mt-4 text-white font-bold py-2 px-4 rounded-lg text-center">Watch Joker</a>
+            </div>
+            <div class="card p-6 rounded-2xl">
+                <img src="https://m.media-amazon.com/images/M/MV5BNTEyNmEwOWUtYzkyOC00ZTQ4LTllZmUtMjk0Y2YwOGUzYjRiXkEyXkFqcGc@._V1_.jpg" alt="Spirited Away" class="w-full h-72 object-cover rounded-xl">
+                <a href="https://www.netflix.com/in/title/60023642" class="watch-btn block mt-4 text-white font-bold py-2 px-4 rounded-lg text-center">Watch Spirited Away</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="bg-gray-900/70 text-slate-300 text-center p-8 w-full mt-12">
+        <p class="text-lg">&copy; 2025 MovieMania. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+        });
+
+        // Simplified Particles.js to avoid performance issues
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 50, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffffff' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.3, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: false },
+                move: { enable: true, speed: 1 }
+            },
+            interactivity: { detect_on: 'canvas', events: { onhover: { enable: false }, onclick: { enable: false } } },
+            retina_detect: true
+        });
+    </script>
